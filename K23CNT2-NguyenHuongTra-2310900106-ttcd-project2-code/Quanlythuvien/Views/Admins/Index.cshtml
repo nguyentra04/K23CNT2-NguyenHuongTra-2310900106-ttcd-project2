@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "Thống kê tổng quan hệ thống";
+}
+
+<div class="dashboard-container">
+    <h2 class="dashboard-title">📊 Thống kê tổng quan hệ thống</h2>
+
+    <div class="card-container">
+
+        <!-- Admin -->
+        <div class="stat-card">
+            <div class="icon">🧑‍💼</div>
+            <h3>Admin</h3>
+            <p class="count">@((ViewBag.AdminCount ?? 0))</p>
+        </div>
+
+        <!-- Thủ thư -->
+        <div class="stat-card">
+            <div class="icon">📘</div>
+            <h3>Thủ thư</h3>
+            <p class="count">@((ViewBag.LibrarianCount ?? 0))</p>
+        </div>
+
+        <!-- Sinh viên -->
+        <div class="stat-card">
+            <div class="icon">🎓</div>
+            <h3>Sinh viên</h3>
+            <p class="count">@((ViewBag.StudentCount ?? 0))</p>
+        </div>
+
+        <!-- Sách -->
+        <div class="stat-card">
+            <div class="icon">📚</div>
+            <h3>Sách</h3>
+            <p class="count">@((ViewBag.BookCount ?? 0))</p>
+        </div>
+
+        <!-- Phiếu mượn -->
+        <div class="stat-card">
+            <div class="icon">🧾</div>
+            <h3>Phiếu mượn</h3>
+            <p class="count">@((ViewBag.BorrowedCount ?? 0))</p>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        padding: 40px 20px;
+        background: #f8fafc;
+        min-height: 80vh;
+        text-align: center;
+    }
+
+    .dashboard-title {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1e3a8a;
+        margin-bottom: 30px;
+    }
+
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        width: 180px;
+        padding: 20px;
+        transition: transform 0.2s;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .stat-card .icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            margin-bottom: 5px;
+            color: #1e3a8a;
+        }
+
+        .stat-card .count {
+            font-size: 22px;
+            font-weight: 600;
+            color: #334155;
+        }
+</style>
